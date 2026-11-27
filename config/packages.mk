@@ -40,6 +40,7 @@ PRODUCT_PACKAGES += \
     Canvas \
     ExactCalculator \
     Glimpse \
+    LMOSystemUIClock \
     MatLog \
     Twelve \
     YASR \
