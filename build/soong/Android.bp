@@ -35,12 +35,14 @@ yaap_generator {
     ],
 
     // Sources for dependency tracking
-    dep_root: "$(TARGET_KERNEL_SOURCE)",
+    dep_root: ".",
     dep_files: [
-        "Makefile",
-        "include/**/*",
-        "arch/$(KERNEL_ARCH)/include/**/*",
-        "techpack/audio/include/**/*",
+        "$(TARGET_KERNEL_SOURCE)/Makefile",
+        "$(TARGET_KERNEL_SOURCE)/include/**/*",
+        "$(TARGET_KERNEL_SOURCE)/arch/$(KERNEL_ARCH)/include/**/*",
+        "$(TARGET_KERNEL_SOURCE)/techpack/audio/include/**/*",
+        "vendor/yaap/tools/clean_headers.sh",
+        "bionic/libc/kernel/uapi/linux/sched/types.h",
     ],
 }
 
@@ -59,6 +61,12 @@ yaap_generator {
         "usr/include/audio",
         "usr/include/audio/include/uapi",
         "usr/techpack/audio/include",
+    ],
+
+    dep_root: ".",
+    dep_files: [
+        "vendor/yaap/tools/clean_headers.sh",
+        "bionic/libc/kernel/uapi/linux/sched/types.h",
     ],
 }
 
