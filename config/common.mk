@@ -163,6 +163,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.dex2oat64.enabled=true
 endif
 
+# LHDC v5: AOSP builds the encoder (lhdc_codec_support), but it only works on devices that can play
+# software-encoded A2DP (an audio policy module with AUDIO_FORMAT_LHDC and a matching BT audio HAL).
+# Keep it off by default; such devices set bluetooth.a2dp.source.lhdcv5_priority.config=5002 in a
+# later-loaded partition (system_ext/product), which overrides this.
+PRODUCT_SYSTEM_PROPERTIES += \
+    bluetooth.a2dp.source.lhdcv5_priority.config=-1
+
 # Disable async MTE on a few processes
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.arm64.memtag.app.com.android.se=off \

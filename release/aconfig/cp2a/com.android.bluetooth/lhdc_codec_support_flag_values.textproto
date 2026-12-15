@@ -1,6 +1,0 @@
-flag_value {
-  package: "com.android.bluetooth.flags"
-  name: "lhdc_codec_support"
-  state: DISABLED
-  permission: READ_ONLY
-}
